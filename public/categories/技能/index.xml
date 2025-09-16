@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>技能 on My New Hugo Site</title>
+    <title>技能 on Hollis的技能展示网站</title>
     <link>http://localhost:1313/categories/%E6%8A%80%E8%83%BD/</link>
-    <description>Recent content in 技能 on My New Hugo Site</description>
-    <generator>Hugo</generator>
-    <language>en-us</language>
+    <description>Recent content in 技能 on Hollis的技能展示网站</description>
+    <generator>Hugo -- 0.150.0</generator>
+    <language>zh-cn</language>
     <lastBuildDate>Mon, 15 Jan 2024 10:00:00 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/categories/%E6%8A%80%E8%83%BD/index.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -13,7 +13,7 @@
       <link>http://localhost:1313/skills/machine-learning/</link>
       <pubDate>Mon, 15 Jan 2024 10:00:00 +0800</pubDate>
       <guid>http://localhost:1313/skills/machine-learning/</guid>
-      <description>&lt;h2 id=&#34;-机器学习技能&#34;&gt;🤖 机器学习技能&lt;/h2&gt;&#xA;&lt;p&gt;展示我在机器学习领域的技能和经验。&lt;/p&gt;&#xA;&lt;h3 id=&#34;核心技能&#34;&gt;核心技能&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;监督学习&lt;/li&gt;&#xA;&lt;li&gt;无监督学习&lt;/li&gt;&#xA;&lt;li&gt;深度学习&lt;/li&gt;&#xA;&lt;li&gt;模型优化&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;技术栈&#34;&gt;技术栈&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Python&lt;/li&gt;&#xA;&lt;li&gt;TensorFlow&lt;/li&gt;&#xA;&lt;li&gt;PyTorch&lt;/li&gt;&#xA;&lt;li&gt;Scikit-learn&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+      <description>机器学习技能展示</description>
     </item>
   </channel>
 </rss>

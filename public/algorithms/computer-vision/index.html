@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>计算机视觉算法 | Hollis的技能展示网站</title>
+<meta name="keywords" content="">
+<meta name="description" content="计算机视觉领域核心算法原理详解">
+<meta name="author" content="Hollis">
+<link rel="canonical" href="http://localhost:1313/algorithms/computer-vision/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b8c5fe199b6ed7d82f8d796745cb75f1db5c0e80089bf3c900c156f7941e8838.css" integrity="sha256-uMX&#43;GZtu19gvjXlnRct18dtcDoAIm/PJAMFW95QeiDg=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/algorithms/computer-vision/index.xml">
+<link rel="alternate" hreflang="zh-cn" href="http://localhost:1313/algorithms/computer-vision/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript><meta property="og:url" content="http://localhost:1313/algorithms/computer-vision/">
+  <meta property="og:site_name" content="Hollis的技能展示网站">
+  <meta property="og:title" content="计算机视觉算法">
+  <meta property="og:description" content="计算机视觉领域核心算法原理详解">
+  <meta property="og:locale" content="zh-cn">
+  <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="计算机视觉算法">
+<meta name="twitter:description" content="计算机视觉领域核心算法原理详解">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "算法原理",
+      "item": "http://localhost:1313/algorithms/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "计算机视觉算法",
+      "item": "http://localhost:1313/algorithms/computer-vision/"
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="list" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Hollis的技能展示网站 (Alt + H)">Hollis的技能展示网站</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/" title="首页">
+                    <span>首页</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/skills/" title="技能展示">
+                    <span>技能展示</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/algorithms/" title="算法原理">
+                    <span>算法原理</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/projects/" title="项目实验">
+                    <span>项目实验</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/notes/" title="个人笔记">
+                    <span>个人笔记</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="关于我">
+                    <span>关于我</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="搜索 (Alt &#43; /)" accesskey=/>
+                    <span>搜索</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header"><div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/algorithms/">算法原理</a></div>
+  <h1>
+    计算机视觉算法
+    <a href="/algorithms/computer-vision/index.xml" title="RSS" aria-label="RSS">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" height="23">
+        <path d="M4 11a9 9 0 0 1 9 9" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </svg>
+    </a>
+  </h1>
+  <div class="post-description">
+    计算机视觉领域核心算法原理详解
+  </div>
+</header>
+<div class="post-content"><h1 id="计算机视觉算法原理">计算机视觉算法原理<a hidden class="anchor" aria-hidden="true" href="#计算机视觉算法原理">#</a></h1>
+<p>计算机视觉是人工智能的重要分支，致力于让计算机能够理解和解释视觉世界。这里深入探讨计算机视觉领域的核心算法原理。</p>
+<h2 id="核心算法领域">核心算法领域<a hidden class="anchor" aria-hidden="true" href="#核心算法领域">#</a></h2>
+<h3 id="-图像分类">🔍 图像分类<a hidden class="anchor" aria-hidden="true" href="#-图像分类">#</a></h3>
+<ul>
+<li><strong>卷积神经网络(CNN)</strong>: 从LeNet到ResNet的演进</li>
+<li><strong>注意力机制</strong>: 视觉注意力的实现原理</li>
+<li><strong>Vision Transformer</strong>: Transformer在视觉领域的应用</li>
+<li><strong>轻量级网络</strong>: MobileNet、EfficientNet等移动端优化</li>
+</ul>
+<h3 id="-目标检测">🎯 目标检测<a hidden class="anchor" aria-hidden="true" href="#-目标检测">#</a></h3>
+<ul>
+<li><strong>两阶段检测</strong>: R-CNN系列算法原理</li>
+<li><strong>单阶段检测</strong>: YOLO、SSD算法机制</li>
+<li><strong>Anchor机制</strong>: 锚框设计与优化</li>
+<li><strong>NMS算法</strong>: 非极大值抑制的改进方法</li>
+</ul>
+<h3 id="-图像分割">✂️ 图像分割<a hidden class="anchor" aria-hidden="true" href="#-图像分割">#</a></h3>
+<ul>
+<li><strong>语义分割</strong>: FCN、U-Net、DeepLab系列</li>
+<li><strong>实例分割</strong>: Mask R-CNN、SOLO算法</li>
+<li><strong>全景分割</strong>: 统一的分割框架</li>
+<li><strong>弱监督分割</strong>: 减少标注依赖的方法</li>
+</ul>
+<h3 id="-变化检测">🔄 变化检测<a hidden class="anchor" aria-hidden="true" href="#-变化检测">#</a></h3>
+<ul>
+<li><strong>传统方法</strong>: 差分法、背景建模</li>
+<li><strong>深度学习方法</strong>: Siamese网络、时序建模</li>
+<li><strong>多尺度分析</strong>: 金字塔特征融合</li>
+<li><strong>时空建模</strong>: 时序信息的有效利用</li>
+</ul>
+<h3 id="-图像生成">🎨 图像生成<a hidden class="anchor" aria-hidden="true" href="#-图像生成">#</a></h3>
+<ul>
+<li><strong>生成对抗网络(GAN)</strong>: 对抗训练原理</li>
+<li><strong>变分自编码器(VAE)</strong>: 概率生成模型</li>
+<li><strong>扩散模型</strong>: 去噪扩散概率模型</li>
+<li><strong>风格迁移</strong>: 神经风格转换算法</li>
+</ul>
+<h3 id="-视觉理解">👁️ 视觉理解<a hidden class="anchor" aria-hidden="true" href="#-视觉理解">#</a></h3>
+<ul>
+<li><strong>场景理解</strong>: 场景图生成与推理</li>
+<li><strong>视觉问答</strong>: 多模态理解算法</li>
+<li><strong>图像描述</strong>: 从图像到文本的生成</li>
+<li><strong>视觉推理</strong>: 基于视觉的逻辑推理</li>
+</ul>
+<h2 id="基础理论">基础理论<a hidden class="anchor" aria-hidden="true" href="#基础理论">#</a></h2>
+<h3 id="卷积操作">卷积操作<a hidden class="anchor" aria-hidden="true" href="#卷积操作">#</a></h3>
+<ul>
+<li><strong>卷积核设计</strong>: 不同尺寸和类型的卷积核</li>
+<li><strong>特征提取</strong>: 层次化特征学习</li>
+<li><strong>感受野</strong>: 有效感受野的计算与优化</li>
+<li><strong>参数共享</strong>: 卷积的平移不变性</li>
+</ul>
+<h3 id="池化操作">池化操作<a hidden class="anchor" aria-hidden="true" href="#池化操作">#</a></h3>
+<ul>
+<li><strong>最大池化</strong>: 特征选择与降维</li>
+<li><strong>平均池化</strong>: 特征平滑与聚合</li>
+<li><strong>自适应池化</strong>: 动态尺寸调整</li>
+<li><strong>注意力池化</strong>: 基于注意力的特征聚合</li>
+</ul>
+<h3 id="激活函数">激活函数<a hidden class="anchor" aria-hidden="true" href="#激活函数">#</a></h3>
+<ul>
+<li><strong>ReLU系列</strong>: ReLU、Leaky ReLU、ELU</li>
+<li><strong>Sigmoid/Tanh</strong>: 传统激活函数</li>
+<li><strong>Swish/GELU</strong>: 现代激活函数</li>
+<li><strong>自适应激活</strong>: 可学习的激活函数</li>
+</ul>
+<h3 id="正则化技术">正则化技术<a hidden class="anchor" aria-hidden="true" href="#正则化技术">#</a></h3>
+<ul>
+<li><strong>Dropout</strong>: 随机失活防止过拟合</li>
+<li><strong>Batch Normalization</strong>: 批量归一化</li>
+<li><strong>Layer Normalization</strong>: 层归一化</li>
+<li><strong>数据增强</strong>: 提升模型泛化能力</li>
+</ul>
+<h2 id="优化算法">优化算法<a hidden class="anchor" aria-hidden="true" href="#优化算法">#</a></h2>
+<h3 id="损失函数">损失函数<a hidden class="anchor" aria-hidden="true" href="#损失函数">#</a></h3>
+<ul>
+<li><strong>分类损失</strong>: 交叉熵、Focal Loss</li>
+<li><strong>回归损失</strong>: L1、L2、Smooth L1</li>
+<li><strong>对比损失</strong>: Triplet Loss、Contrastive Loss</li>
+<li><strong>对抗损失</strong>: GAN中的对抗训练</li>
+</ul>
+<h3 id="优化器">优化器<a hidden class="anchor" aria-hidden="true" href="#优化器">#</a></h3>
+<ul>
+<li><strong>SGD</strong>: 随机梯度下降及其变种</li>
+<li><strong>Adam</strong>: 自适应学习率优化</li>
+<li><strong>AdamW</strong>: 权重衰减的改进</li>
+<li><strong>学习率调度</strong>: 动态学习率调整策略</li>
+</ul>
+<h2 id="评估指标">评估指标<a hidden class="anchor" aria-hidden="true" href="#评估指标">#</a></h2>
+<h3 id="分类指标">分类指标<a hidden class="anchor" aria-hidden="true" href="#分类指标">#</a></h3>
+<ul>
+<li><strong>准确率</strong>: 整体分类正确率</li>
+<li><strong>精确率/召回率</strong>: 类别级别的性能</li>
+<li><strong>F1分数</strong>: 精确率和召回率的调和平均</li>
+<li><strong>AUC-ROC</strong>: 受试者工作特征曲线</li>
+</ul>
+<h3 id="检测指标">检测指标<a hidden class="anchor" aria-hidden="true" href="#检测指标">#</a></h3>
+<ul>
+<li><strong>mAP</strong>: 平均精度均值</li>
+<li><strong>IoU</strong>: 交并比阈值设置</li>
+<li><strong>FPS</strong>: 检测速度评估</li>
+<li><strong>模型大小</strong>: 参数量和计算复杂度</li>
+</ul>
+<h3 id="分割指标">分割指标<a hidden class="anchor" aria-hidden="true" href="#分割指标">#</a></h3>
+<ul>
+<li><strong>Pixel Accuracy</strong>: 像素级准确率</li>
+<li><strong>mIoU</strong>: 平均交并比</li>
+<li><strong>Dice系数</strong>: 重叠度量指标</li>
+<li><strong>Hausdorff距离</strong>: 边界质量评估</li>
+</ul>
+<h2 id="前沿发展">前沿发展<a hidden class="anchor" aria-hidden="true" href="#前沿发展">#</a></h2>
+<h3 id="自监督学习">自监督学习<a hidden class="anchor" aria-hidden="true" href="#自监督学习">#</a></h3>
+<ul>
+<li><strong>对比学习</strong>: SimCLR、MoCo等方法</li>
+<li><strong>掩码学习</strong>: MAE、BEiT等预训练</li>
+<li><strong>预测学习</strong>: 基于预测的自监督</li>
+<li><strong>多模态学习</strong>: 跨模态的自监督</li>
+</ul>
+<h3 id="神经架构搜索">神经架构搜索<a hidden class="anchor" aria-hidden="true" href="#神经架构搜索">#</a></h3>
+<ul>
+<li><strong>可微分搜索</strong>: DARTS等方法</li>
+<li><strong>进化算法</strong>: 基于进化的架构优化</li>
+<li><strong>强化学习</strong>: RL指导的架构搜索</li>
+<li><strong>高效搜索</strong>: 减少搜索成本的方法</li>
+</ul>
+<h3 id="模型压缩">模型压缩<a hidden class="anchor" aria-hidden="true" href="#模型压缩">#</a></h3>
+<ul>
+<li><strong>知识蒸馏</strong>: 教师-学生网络</li>
+<li><strong>网络剪枝</strong>: 结构化和非结构化剪枝</li>
+<li><strong>量化技术</strong>: 低精度数值表示</li>
+<li><strong>轻量级设计</strong>: 高效网络架构</li>
+</ul>
+<hr>
+<p><em>视觉是人类感知世界的重要方式，计算机视觉算法让机器也能拥有这种能力。理解这些算法的原理，有助于我们设计更智能、更高效的视觉系统。</em></p>
+
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2025 <a href="http://localhost:1313/">Hollis的技能展示网站</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

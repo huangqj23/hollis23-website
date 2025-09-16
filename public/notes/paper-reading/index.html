@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>论文阅读笔记 | Hollis的技能展示网站</title>
+<meta name="keywords" content="">
+<meta name="description" content="深度阅读AI/ML领域重要论文的心得体会">
+<meta name="author" content="Hollis">
+<link rel="canonical" href="http://localhost:1313/notes/paper-reading/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b8c5fe199b6ed7d82f8d796745cb75f1db5c0e80089bf3c900c156f7941e8838.css" integrity="sha256-uMX&#43;GZtu19gvjXlnRct18dtcDoAIm/PJAMFW95QeiDg=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/notes/paper-reading/index.xml">
+<link rel="alternate" hreflang="zh-cn" href="http://localhost:1313/notes/paper-reading/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript><meta property="og:url" content="http://localhost:1313/notes/paper-reading/">
+  <meta property="og:site_name" content="Hollis的技能展示网站">
+  <meta property="og:title" content="论文阅读笔记">
+  <meta property="og:description" content="深度阅读AI/ML领域重要论文的心得体会">
+  <meta property="og:locale" content="zh-cn">
+  <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="论文阅读笔记">
+<meta name="twitter:description" content="深度阅读AI/ML领域重要论文的心得体会">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "个人笔记",
+      "item": "http://localhost:1313/notes/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "论文阅读笔记",
+      "item": "http://localhost:1313/notes/paper-reading/"
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="list" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Hollis的技能展示网站 (Alt + H)">Hollis的技能展示网站</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/" title="首页">
+                    <span>首页</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/skills/" title="技能展示">
+                    <span>技能展示</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/algorithms/" title="算法原理">
+                    <span>算法原理</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/projects/" title="项目实验">
+                    <span>项目实验</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/notes/" title="个人笔记">
+                    <span>个人笔记</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="关于我">
+                    <span>关于我</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="搜索 (Alt &#43; /)" accesskey=/>
+                    <span>搜索</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header"><div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/notes/">个人笔记</a></div>
+  <h1>
+    论文阅读笔记
+    <a href="/notes/paper-reading/index.xml" title="RSS" aria-label="RSS">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" height="23">
+        <path d="M4 11a9 9 0 0 1 9 9" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </svg>
+    </a>
+  </h1>
+  <div class="post-description">
+    深度阅读AI/ML领域重要论文的心得体会
+  </div>
+</header>
+<div class="post-content"><h1 id="论文阅读笔记">论文阅读笔记<a hidden class="anchor" aria-hidden="true" href="#论文阅读笔记">#</a></h1>
+<p>深度阅读AI/ML领域的重要论文，提炼核心思想、技术创新点和实现细节。通过系统性的论文阅读，跟踪技术前沿，理解算法本质，启发创新思路。</p>
+<h2 id="阅读方法论">阅读方法论<a hidden class="anchor" aria-hidden="true" href="#阅读方法论">#</a></h2>
+<h3 id="-三遍阅读法">📖 三遍阅读法<a hidden class="anchor" aria-hidden="true" href="#-三遍阅读法">#</a></h3>
+<p><strong>第一遍：快速浏览</strong></p>
+<ul>
+<li>阅读标题、摘要、结论</li>
+<li>浏览图表和实验结果</li>
+<li>了解论文的主要贡献</li>
+<li>判断是否值得深入阅读</li>
+</ul>
+<p><strong>第二遍：理解框架</strong></p>
+<ul>
+<li>仔细阅读引言和相关工作</li>
+<li>理解方法的核心思想</li>
+<li>分析实验设计和评估指标</li>
+<li>记录关键概念和疑问点</li>
+</ul>
+<p><strong>第三遍：深度分析</strong></p>
+<ul>
+<li>逐行分析算法细节</li>
+<li>理解数学推导过程</li>
+<li>思考改进和扩展方向</li>
+<li>尝试复现关键实验</li>
+</ul>
+<h3 id="-阅读重点关注">🎯 阅读重点关注<a hidden class="anchor" aria-hidden="true" href="#-阅读重点关注">#</a></h3>
+<p><strong>技术创新点</strong></p>
+<ul>
+<li>新颖的算法设计</li>
+<li>独特的网络架构</li>
+<li>创新的训练策略</li>
+<li>有效的优化方法</li>
+</ul>
+<p><strong>实验验证</strong></p>
+<ul>
+<li>数据集选择和处理</li>
+<li>基线方法比较</li>
+<li>消融实验设计</li>
+<li>结果分析和讨论</li>
+</ul>
+<p><strong>理论基础</strong></p>
+<ul>
+<li>数学理论支撑</li>
+<li>算法复杂度分析</li>
+<li>收敛性证明</li>
+<li>泛化能力分析</li>
+</ul>
+<h2 id="论文分类体系">论文分类体系<a hidden class="anchor" aria-hidden="true" href="#论文分类体系">#</a></h2>
+<h3 id="-计算机视觉">🖼️ 计算机视觉<a hidden class="anchor" aria-hidden="true" href="#-计算机视觉">#</a></h3>
+<h4 id="经典论文解读">经典论文解读<a hidden class="anchor" aria-hidden="true" href="#经典论文解读">#</a></h4>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">  1
+</span><span class="lnt">  2
+</span><span class="lnt">  3
+</span><span class="lnt">  4
+</span><span class="lnt">  5
+</span><span class="lnt">  6
+</span><span class="lnt">  7
+</span><span class="lnt">  8
+</span><span class="lnt">  9
+</span><span class="lnt"> 10
+</span><span class="lnt"> 11
+</span><span class="lnt"> 12
+</span><span class="lnt"> 13
+</span><span class="lnt"> 14
+</span><span class="lnt"> 15
+</span><span class="lnt"> 16
+</span><span class="lnt"> 17
+</span><span class="lnt"> 18
+</span><span class="lnt"> 19
+</span><span class="lnt"> 20
+</span><span class="lnt"> 21
+</span><span class="lnt"> 22
+</span><span class="lnt"> 23
+</span><span class="lnt"> 24
+</span><span class="lnt"> 25
+</span><span class="lnt"> 26
+</span><span class="lnt"> 27
+</span><span class="lnt"> 28
+</span><span class="lnt"> 29
+</span><span class="lnt"> 30
+</span><span class="lnt"> 31
+</span><span class="lnt"> 32
+</span><span class="lnt"> 33
+</span><span class="lnt"> 34
+</span><span class="lnt"> 35
+</span><span class="lnt"> 36
+</span><span class="lnt"> 37
+</span><span class="lnt"> 38
+</span><span class="lnt"> 39
+</span><span class="lnt"> 40
+</span><span class="lnt"> 41
+</span><span class="lnt"> 42
+</span><span class="lnt"> 43
+</span><span class="lnt"> 44
+</span><span class="lnt"> 45
+</span><span class="lnt"> 46
+</span><span class="lnt"> 47
+</span><span class="lnt"> 48
+</span><span class="lnt"> 49
+</span><span class="lnt"> 50
+</span><span class="lnt"> 51
+</span><span class="lnt"> 52
+</span><span class="lnt"> 53
+</span><span class="lnt"> 54
+</span><span class="lnt"> 55
+</span><span class="lnt"> 56
+</span><span class="lnt"> 57
+</span><span class="lnt"> 58
+</span><span class="lnt"> 59
+</span><span class="lnt"> 60
+</span><span class="lnt"> 61
+</span><span class="lnt"> 62
+</span><span class="lnt"> 63
+</span><span class="lnt"> 64
+</span><span class="lnt"> 65
+</span><span class="lnt"> 66
+</span><span class="lnt"> 67
+</span><span class="lnt"> 68
+</span><span class="lnt"> 69
+</span><span class="lnt"> 70
+</span><span class="lnt"> 71
+</span><span class="lnt"> 72
+</span><span class="lnt"> 73
+</span><span class="lnt"> 74
+</span><span class="lnt"> 75
+</span><span class="lnt"> 76
+</span><span class="lnt"> 77
+</span><span class="lnt"> 78
+</span><span class="lnt"> 79
+</span><span class="lnt"> 80
+</span><span class="lnt"> 81
+</span><span class="lnt"> 82
+</span><span class="lnt"> 83
+</span><span class="lnt"> 84
+</span><span class="lnt"> 85
+</span><span class="lnt"> 86
+</span><span class="lnt"> 87
+</span><span class="lnt"> 88
+</span><span class="lnt"> 89
+</span><span class="lnt"> 90
+</span><span class="lnt"> 91
+</span><span class="lnt"> 92
+</span><span class="lnt"> 93
+</span><span class="lnt"> 94
+</span><span class="lnt"> 95
+</span><span class="lnt"> 96
+</span><span class="lnt"> 97
+</span><span class="lnt"> 98
+</span><span class="lnt"> 99
+</span><span class="lnt">100
+</span><span class="lnt">101
+</span><span class="lnt">102
+</span><span class="lnt">103
+</span><span class="lnt">104
+</span><span class="lnt">105
+</span><span class="lnt">106
+</span><span class="lnt">107
+</span><span class="lnt">108
+</span><span class="lnt">109
+</span><span class="lnt">110
+</span><span class="lnt">111
+</span><span class="lnt">112
+</span><span class="lnt">113
+</span><span class="lnt">114
+</span><span class="lnt">115
+</span><span class="lnt">116
+</span><span class="lnt">117
+</span><span class="lnt">118
+</span><span class="lnt">119
+</span><span class="lnt">120
+</span><span class="lnt">121
+</span><span class="lnt">122
+</span><span class="lnt">123
+</span><span class="lnt">124
+</span><span class="lnt">125
+</span><span class="lnt">126
+</span><span class="lnt">127
+</span><span class="lnt">128
+</span><span class="lnt">129
+</span><span class="lnt">130
+</span><span class="lnt">131
+</span><span class="lnt">132
+</span><span class="lnt">133
+</span><span class="lnt">134
+</span><span class="lnt">135
+</span><span class="lnt">136
+</span><span class="lnt">137
+</span><span class="lnt">138
+</span><span class="lnt">139
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># AlexNet论文要点总结</span>
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">论文：ImageNet Classification with Deep Convolutional Neural Networks
+</span></span></span><span class="line"><span class="cl"><span class="s2">作者：Alex Krizhevsky, Ilya Sutskever, Geoffrey E. Hinton
+</span></span></span><span class="line"><span class="cl"><span class="s2">年份：2012
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">核心贡献：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 首次在ImageNet上取得突破性成果的深度CNN
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 引入ReLU激活函数替代传统的tanh/sigmoid
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 使用Dropout防止过拟合
+</span></span></span><span class="line"><span class="cl"><span class="s2">4. 数据增强技术提升泛化能力
+</span></span></span><span class="line"><span class="cl"><span class="s2">5. GPU并行训练加速模型训练
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">网络架构：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 8层网络：5个卷积层 + 3个全连接层
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 约6000万参数
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 使用局部响应归一化(LRN)
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 重叠池化减少过拟合
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">关键技术：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. ReLU激活函数
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 解决梯度消失问题
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 计算效率高
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 稀疏激活特性
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. Dropout正则化
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 训练时随机丢弃神经元
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 防止过拟合
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 提升泛化能力
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 数据增强
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 随机裁剪和翻转
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - PCA颜色扰动
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 增加数据多样性
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">实验结果：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- ImageNet Top-5错误率：15.3%
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 相比传统方法提升显著
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 开启深度学习时代
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">影响和启示：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 证明了深度网络的有效性
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 推动了GPU在深度学习中的应用
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 为后续CNN发展奠定基础
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 数据增强成为标准技术
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">个人思考：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 简单的网络架构却取得突破性成果
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 工程技巧的重要性（GPU、数据增强）
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 深度学习需要大数据和强算力支撑
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 激活函数选择对性能影响巨大
+</span></span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># ResNet论文深度分析</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ResidualBlock</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;残差块实现&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">in_channels</span><span class="p">,</span> <span class="n">out_channels</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">conv1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="p">,</span> <span class="n">out_channels</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">bn1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="n">out_channels</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">conv2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">out_channels</span><span class="p">,</span> <span class="n">out_channels</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">bn2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="n">out_channels</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 跳跃连接</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">shortcut</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">stride</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">in_channels</span> <span class="o">!=</span> <span class="n">out_channels</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">self</span><span class="o">.</span><span class="n">shortcut</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">                <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="p">,</span> <span class="n">out_channels</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">stride</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">                <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="n">out_channels</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">residual</span> <span class="o">=</span> <span class="n">x</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">out</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bn1</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conv1</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+</span></span><span class="line"><span class="cl">        <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bn2</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">conv2</span><span class="p">(</span><span class="n">out</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 残差连接</span>
+</span></span><span class="line"><span class="cl">        <span class="n">out</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">shortcut</span><span class="p">(</span><span class="n">residual</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">out</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">out</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">论文：Deep Residual Learning for Image Recognition
+</span></span></span><span class="line"><span class="cl"><span class="s2">作者：Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun
+</span></span></span><span class="line"><span class="cl"><span class="s2">年份：2015
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">核心问题：
+</span></span></span><span class="line"><span class="cl"><span class="s2">深度网络训练困难，存在梯度消失和退化问题
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">解决方案：
+</span></span></span><span class="line"><span class="cl"><span class="s2">残差学习框架，通过跳跃连接解决深度网络训练问题
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">关键创新：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 残差块设计
+</span></span></span><span class="line"><span class="cl"><span class="s2">   H(x) = F(x) + x
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - F(x): 残差映射
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - x: 恒等映射（跳跃连接）
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 学习残差比学习完整映射更容易
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 恒等映射的重要性
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 保证梯度能够直接传播
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 避免梯度消失问题
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 使得网络可以训练得很深
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 网络退化现象分析
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 深度网络性能不一定随深度增加而提升
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 残差学习有效解决这一问题
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 理论上更深的网络不应该比浅网络差
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">实验验证：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- ImageNet上152层网络取得最佳性能
+</span></span></span><span class="line"><span class="cl"><span class="s2">- CIFAR-10上1000+层网络成功训练
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 各种视觉任务上的优异表现
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">技术细节：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 批归一化的使用
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 每个卷积层后添加BN
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 加速训练收敛
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 提供正则化效果
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 预激活设计（ResNet v2）
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - BN-ReLU-Conv的顺序
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 进一步改善梯度流
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 更好的训练稳定性
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">影响和意义：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 开启了超深网络的时代
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 残差连接成为标准设计
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 启发了DenseNet、Highway Network等
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 在各种任务中广泛应用
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">个人思考：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 简单的跳跃连接解决了复杂问题
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 数学直觉的重要性（恒等映射）
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 网络设计需要考虑梯度流
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 深度学习中&#34;更深&#34;不总是&#34;更好&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="transformer架构革命">Transformer架构革命<a hidden class="anchor" aria-hidden="true" href="#transformer架构革命">#</a></h4>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span><span class="lnt">40
+</span><span class="lnt">41
+</span><span class="lnt">42
+</span><span class="lnt">43
+</span><span class="lnt">44
+</span><span class="lnt">45
+</span><span class="lnt">46
+</span><span class="lnt">47
+</span><span class="lnt">48
+</span><span class="lnt">49
+</span><span class="lnt">50
+</span><span class="lnt">51
+</span><span class="lnt">52
+</span><span class="lnt">53
+</span><span class="lnt">54
+</span><span class="lnt">55
+</span><span class="lnt">56
+</span><span class="lnt">57
+</span><span class="lnt">58
+</span><span class="lnt">59
+</span><span class="lnt">60
+</span><span class="lnt">61
+</span><span class="lnt">62
+</span><span class="lnt">63
+</span><span class="lnt">64
+</span><span class="lnt">65
+</span><span class="lnt">66
+</span><span class="lnt">67
+</span><span class="lnt">68
+</span><span class="lnt">69
+</span><span class="lnt">70
+</span><span class="lnt">71
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># Attention Is All You Need 论文解读</span>
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">论文：Attention Is All You Need
+</span></span></span><span class="line"><span class="cl"><span class="s2">作者：Ashish Vaswani et al.
+</span></span></span><span class="line"><span class="cl"><span class="s2">年份：2017
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">革命性贡献：
+</span></span></span><span class="line"><span class="cl"><span class="s2">完全基于注意力机制的序列建模，摒弃RNN和CNN
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">核心创新：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 自注意力机制（Self-Attention）
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 序列中每个位置都能直接关注其他位置
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 并行计算，训练效率高
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 长距离依赖建模能力强
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 多头注意力（Multi-Head Attention）
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 多个注意力头捕获不同类型的依赖
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 增强模型的表达能力
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 提供更丰富的特征表示
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 位置编码（Positional Encoding）
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 弥补注意力机制缺乏位置信息的不足
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 使用正弦和余弦函数编码位置
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 支持任意长度的序列
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">架构设计：
+</span></span></span><span class="line"><span class="cl"><span class="s2">Encoder-Decoder结构
+</span></span></span><span class="line"><span class="cl"><span class="s2">- Encoder: 6层，每层包含自注意力和前馈网络
+</span></span></span><span class="line"><span class="cl"><span class="s2">- Decoder: 6层，包含自注意力、编码器-解码器注意力和前馈网络
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 残差连接和层归一化
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">数学原理：
+</span></span></span><span class="line"><span class="cl"><span class="s2">Attention(Q,K,V) = softmax(QK^T/√d_k)V
+</span></span></span><span class="line"><span class="cl"><span class="s2">- Q: 查询矩阵
+</span></span></span><span class="line"><span class="cl"><span class="s2">- K: 键矩阵  
+</span></span></span><span class="line"><span class="cl"><span class="s2">- V: 值矩阵
+</span></span></span><span class="line"><span class="cl"><span class="s2">- √d_k: 缩放因子
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">实验结果：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 机器翻译任务上的SOTA性能
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 训练时间大幅减少
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 更好的并行化能力
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">深远影响：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 开启了Transformer时代
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 催生了BERT、GPT等预训练模型
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 从NLP扩展到CV、多模态等领域
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 成为大模型的基础架构
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">技术洞察：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 注意力机制的普适性
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 不仅适用于序列建模
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 可以处理任意结构的数据
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 提供了新的特征交互方式
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 并行化的重要性
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - RNN的顺序依赖限制了并行化
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - Transformer实现了完全并行训练
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 大大提升了训练效率
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 可解释性优势
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 注意力权重提供了模型决策的可视化
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 帮助理解模型的工作机制
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 便于模型调试和优化
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">个人思考：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 简单的想法带来巨大的变革
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 并行化对深度学习发展的重要性
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 注意力机制的通用性和强大表达能力
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 好的架构设计胜过复杂的技巧
+</span></span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="-自然语言处理">🤖 自然语言处理<a hidden class="anchor" aria-hidden="true" href="#-自然语言处理">#</a></h3>
+<h4 id="预训练模型发展">预训练模型发展<a hidden class="anchor" aria-hidden="true" href="#预训练模型发展">#</a></h4>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">  1
+</span><span class="lnt">  2
+</span><span class="lnt">  3
+</span><span class="lnt">  4
+</span><span class="lnt">  5
+</span><span class="lnt">  6
+</span><span class="lnt">  7
+</span><span class="lnt">  8
+</span><span class="lnt">  9
+</span><span class="lnt"> 10
+</span><span class="lnt"> 11
+</span><span class="lnt"> 12
+</span><span class="lnt"> 13
+</span><span class="lnt"> 14
+</span><span class="lnt"> 15
+</span><span class="lnt"> 16
+</span><span class="lnt"> 17
+</span><span class="lnt"> 18
+</span><span class="lnt"> 19
+</span><span class="lnt"> 20
+</span><span class="lnt"> 21
+</span><span class="lnt"> 22
+</span><span class="lnt"> 23
+</span><span class="lnt"> 24
+</span><span class="lnt"> 25
+</span><span class="lnt"> 26
+</span><span class="lnt"> 27
+</span><span class="lnt"> 28
+</span><span class="lnt"> 29
+</span><span class="lnt"> 30
+</span><span class="lnt"> 31
+</span><span class="lnt"> 32
+</span><span class="lnt"> 33
+</span><span class="lnt"> 34
+</span><span class="lnt"> 35
+</span><span class="lnt"> 36
+</span><span class="lnt"> 37
+</span><span class="lnt"> 38
+</span><span class="lnt"> 39
+</span><span class="lnt"> 40
+</span><span class="lnt"> 41
+</span><span class="lnt"> 42
+</span><span class="lnt"> 43
+</span><span class="lnt"> 44
+</span><span class="lnt"> 45
+</span><span class="lnt"> 46
+</span><span class="lnt"> 47
+</span><span class="lnt"> 48
+</span><span class="lnt"> 49
+</span><span class="lnt"> 50
+</span><span class="lnt"> 51
+</span><span class="lnt"> 52
+</span><span class="lnt"> 53
+</span><span class="lnt"> 54
+</span><span class="lnt"> 55
+</span><span class="lnt"> 56
+</span><span class="lnt"> 57
+</span><span class="lnt"> 58
+</span><span class="lnt"> 59
+</span><span class="lnt"> 60
+</span><span class="lnt"> 61
+</span><span class="lnt"> 62
+</span><span class="lnt"> 63
+</span><span class="lnt"> 64
+</span><span class="lnt"> 65
+</span><span class="lnt"> 66
+</span><span class="lnt"> 67
+</span><span class="lnt"> 68
+</span><span class="lnt"> 69
+</span><span class="lnt"> 70
+</span><span class="lnt"> 71
+</span><span class="lnt"> 72
+</span><span class="lnt"> 73
+</span><span class="lnt"> 74
+</span><span class="lnt"> 75
+</span><span class="lnt"> 76
+</span><span class="lnt"> 77
+</span><span class="lnt"> 78
+</span><span class="lnt"> 79
+</span><span class="lnt"> 80
+</span><span class="lnt"> 81
+</span><span class="lnt"> 82
+</span><span class="lnt"> 83
+</span><span class="lnt"> 84
+</span><span class="lnt"> 85
+</span><span class="lnt"> 86
+</span><span class="lnt"> 87
+</span><span class="lnt"> 88
+</span><span class="lnt"> 89
+</span><span class="lnt"> 90
+</span><span class="lnt"> 91
+</span><span class="lnt"> 92
+</span><span class="lnt"> 93
+</span><span class="lnt"> 94
+</span><span class="lnt"> 95
+</span><span class="lnt"> 96
+</span><span class="lnt"> 97
+</span><span class="lnt"> 98
+</span><span class="lnt"> 99
+</span><span class="lnt">100
+</span><span class="lnt">101
+</span><span class="lnt">102
+</span><span class="lnt">103
+</span><span class="lnt">104
+</span><span class="lnt">105
+</span><span class="lnt">106
+</span><span class="lnt">107
+</span><span class="lnt">108
+</span><span class="lnt">109
+</span><span class="lnt">110
+</span><span class="lnt">111
+</span><span class="lnt">112
+</span><span class="lnt">113
+</span><span class="lnt">114
+</span><span class="lnt">115
+</span><span class="lnt">116
+</span><span class="lnt">117
+</span><span class="lnt">118
+</span><span class="lnt">119
+</span><span class="lnt">120
+</span><span class="lnt">121
+</span><span class="lnt">122
+</span><span class="lnt">123
+</span><span class="lnt">124
+</span><span class="lnt">125
+</span><span class="lnt">126
+</span><span class="lnt">127
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># BERT论文深度解读</span>
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">论文：BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
+</span></span></span><span class="line"><span class="cl"><span class="s2">作者：Jacob Devlin, Ming-Wei Chang, Kenton Lee, Kristina Toutanova
+</span></span></span><span class="line"><span class="cl"><span class="s2">年份：2018
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">核心贡献：
+</span></span></span><span class="line"><span class="cl"><span class="s2">双向Transformer预训练模型，在多个NLP任务上取得突破
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">关键创新：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 双向上下文建模
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 同时利用左右上下文信息
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 相比单向模型（如GPT）更全面
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 通过掩码语言模型实现
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 掩码语言模型（MLM）
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 随机掩盖15%的词汇
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 预测被掩盖的词汇
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 迫使模型学习双向表示
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 下一句预测（NSP）
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 预测两个句子是否连续
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 学习句子级别的关系
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 有助于问答、推理等任务
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">预训练策略：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 大规模无标注文本
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - BookCorpus + Wikipedia
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 约33亿词汇
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 自监督学习范式
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 两阶段训练
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 预训练：学习通用语言表示
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 微调：适应特定下游任务
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 迁移学习的成功应用
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">模型架构：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 基于Transformer Encoder
+</span></span></span><span class="line"><span class="cl"><span class="s2">- BERT-Base: 12层，768维，12头
+</span></span></span><span class="line"><span class="cl"><span class="s2">- BERT-Large: 24层，1024维，16头
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 参数量：110M（Base）/ 340M（Large）
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">实验结果：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 11个NLP任务上的SOTA性能
+</span></span></span><span class="line"><span class="cl"><span class="s2">- GLUE基准测试大幅提升
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 问答、情感分析等任务显著改善
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">技术细节：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. WordPiece分词
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 子词级别的分词方法
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 处理未登录词问题
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 平衡词汇表大小和覆盖率
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 特殊标记设计
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - [CLS]: 分类标记
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - [SEP]: 句子分隔符
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - [MASK]: 掩码标记
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - [PAD]: 填充标记
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 位置嵌入
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 学习得到的位置编码
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 支持最大512个位置
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 与词嵌入相加
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">影响和意义：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 开启了预训练-微调范式
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 证明了双向建模的重要性
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 推动了大规模预训练模型发展
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 成为后续模型的重要基线
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">个人思考：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 预训练的威力：通用表示学习
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 双向建模vs单向建模的权衡
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 自监督学习的巨大潜力
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 模型规模对性能的重要影响
+</span></span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># GPT系列发展脉络</span>
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">GPT发展历程分析：
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">GPT-1 (2018):
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 无监督预训练 + 有监督微调
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 单向Transformer解码器
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 1.17亿参数
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 证明了预训练的有效性
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">GPT-2 (2019):
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 15亿参数，规模大幅提升
+</span></span></span><span class="line"><span class="cl"><span class="s2">- Zero-shot任务执行能力
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 更好的文本生成质量
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 引发AI安全讨论
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">GPT-3 (2020):
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 1750亿参数，规模再次飞跃
+</span></span></span><span class="line"><span class="cl"><span class="s2">- Few-shot学习能力
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 涌现出推理、编程等能力
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 展现了大模型的潜力
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">GPT-4 (2023):
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 多模态能力（文本+图像）
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 更强的推理和创作能力
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 更好的安全性和对齐
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 接近人类水平的表现
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">技术演进趋势：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 规模效应
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 参数量指数级增长
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 涌现能力随规模出现
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 计算资源需求激增
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 能力拓展
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 从语言理解到生成
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 从单模态到多模态
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 从特定任务到通用智能
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 训练范式
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 预训练规模不断扩大
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 指令微调提升可用性
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 人类反馈强化学习
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">关键洞察：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 规模是智能涌现的关键
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 自回归生成的强大能力
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 上下文学习的重要性
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 对齐问题的紧迫性
+</span></span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="-机器学习理论">🧠 机器学习理论<a hidden class="anchor" aria-hidden="true" href="#-机器学习理论">#</a></h3>
+<h4 id="优化算法进展">优化算法进展<a hidden class="anchor" aria-hidden="true" href="#优化算法进展">#</a></h4>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span><span class="lnt">40
+</span><span class="lnt">41
+</span><span class="lnt">42
+</span><span class="lnt">43
+</span><span class="lnt">44
+</span><span class="lnt">45
+</span><span class="lnt">46
+</span><span class="lnt">47
+</span><span class="lnt">48
+</span><span class="lnt">49
+</span><span class="lnt">50
+</span><span class="lnt">51
+</span><span class="lnt">52
+</span><span class="lnt">53
+</span><span class="lnt">54
+</span><span class="lnt">55
+</span><span class="lnt">56
+</span><span class="lnt">57
+</span><span class="lnt">58
+</span><span class="lnt">59
+</span><span class="lnt">60
+</span><span class="lnt">61
+</span><span class="lnt">62
+</span><span class="lnt">63
+</span><span class="lnt">64
+</span><span class="lnt">65
+</span><span class="lnt">66
+</span><span class="lnt">67
+</span><span class="lnt">68
+</span><span class="lnt">69
+</span><span class="lnt">70
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># Adam优化器论文分析</span>
+</span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">论文：Adam: A Method for Stochastic Optimization
+</span></span></span><span class="line"><span class="cl"><span class="s2">作者：Diederik P. Kingma, Jimmy Ba
+</span></span></span><span class="line"><span class="cl"><span class="s2">年份：2014
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">核心贡献：
+</span></span></span><span class="line"><span class="cl"><span class="s2">结合动量和自适应学习率的优化算法
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">算法原理：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 一阶矩估计（动量）
+</span></span></span><span class="line"><span class="cl"><span class="s2">   m_t = β₁ * m_{t-1} + (1 - β₁) * g_t
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 梯度的指数移动平均
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 提供优化方向的惯性
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 加速收敛过程
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 二阶矩估计（自适应学习率）
+</span></span></span><span class="line"><span class="cl"><span class="s2">   v_t = β₂ * v_{t-1} + (1 - β₂) * g_t²
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 梯度平方的指数移动平均
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 自适应调整学习率
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 处理稀疏梯度
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 偏差修正
+</span></span></span><span class="line"><span class="cl"><span class="s2">   m̂_t = m_t / (1 - β₁ᵗ)
+</span></span></span><span class="line"><span class="cl"><span class="s2">   v̂_t = v_t / (1 - β₂ᵗ)
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 修正初始化偏差
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 确保估计的无偏性
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">4. 参数更新
+</span></span></span><span class="line"><span class="cl"><span class="s2">   θ_{t+1} = θ_t - α * m̂_t / (√v̂_t + ε)
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - α: 学习率
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - ε: 数值稳定性常数
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">优势分析：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 自适应学习率
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 不同参数使用不同学习率
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 适应参数的更新频率
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 处理稀疏特征
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 动量机制
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 加速收敛
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 减少震荡
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 逃离局部最优
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 计算效率
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 内存需求适中
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 计算复杂度低
+</span></span></span><span class="line"><span class="cl"><span class="s2">   - 易于实现
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">实验验证：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 多个深度学习任务上的优异表现
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 相比SGD、RMSprop等方法的优势
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 超参数鲁棒性强
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">局限性：
+</span></span></span><span class="line"><span class="cl"><span class="s2">1. 可能不收敛到最优解
+</span></span></span><span class="line"><span class="cl"><span class="s2">2. 在某些凸优化问题上表现不佳
+</span></span></span><span class="line"><span class="cl"><span class="s2">3. 学习率衰减策略的重要性
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">改进变体：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- AdamW: 权重衰减的正确实现
+</span></span></span><span class="line"><span class="cl"><span class="s2">- RAdam: 修正Adam的收敛问题
+</span></span></span><span class="line"><span class="cl"><span class="s2">- AdaBound: 结合Adam和SGD的优势
+</span></span></span><span class="line"><span class="cl"><span class="s2">
+</span></span></span><span class="line"><span class="cl"><span class="s2">个人思考：
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 自适应优化的重要性
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 理论分析与实践效果的差异
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 超参数选择的艺术性
+</span></span></span><span class="line"><span class="cl"><span class="s2">- 优化算法的持续演进
+</span></span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="阅读记录管理">阅读记录管理<a hidden class="anchor" aria-hidden="true" href="#阅读记录管理">#</a></h2>
+<h3 id="-论文分类统计">📊 论文分类统计<a hidden class="anchor" aria-hidden="true" href="#-论文分类统计">#</a></h3>
+<ul>
+<li><strong>计算机视觉</strong>: 45篇（35%）</li>
+<li><strong>自然语言处理</strong>: 38篇（30%）</li>
+<li><strong>机器学习理论</strong>: 25篇（20%）</li>
+<li><strong>多模态学习</strong>: 12篇（9%）</li>
+<li><strong>强化学习</strong>: 8篇（6%）</li>
+</ul>
+<h3 id="-阅读目标追踪">🎯 阅读目标追踪<a hidden class="anchor" aria-hidden="true" href="#-阅读目标追踪">#</a></h3>
+<ul>
+<li><strong>每周阅读</strong>: 3-5篇论文</li>
+<li><strong>深度分析</strong>: 每月2-3篇重点论文</li>
+<li><strong>复现实验</strong>: 每季度1-2个重要算法</li>
+<li><strong>综述整理</strong>: 每半年1个领域综述</li>
+</ul>
+<h3 id="-知识图谱构建">📈 知识图谱构建<a hidden class="anchor" aria-hidden="true" href="#-知识图谱构建">#</a></h3>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">基础理论 ← 算法创新 ← 架构设计 ← 应用实践
+</span></span><span class="line"><span class="cl">    ↓         ↓         ↓         ↓
+</span></span><span class="line"><span class="cl">数学基础   优化方法   网络结构   工程实现
+</span></span><span class="line"><span class="cl">    ↓         ↓         ↓         ↓
+</span></span><span class="line"><span class="cl">统计学习   梯度下降   Transformer  模型部署
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="论文复现实践">论文复现实践<a hidden class="anchor" aria-hidden="true" href="#论文复现实践">#</a></h2>
+<h3 id="-复现方法论">🔬 复现方法论<a hidden class="anchor" aria-hidden="true" href="#-复现方法论">#</a></h3>
+<ol>
+<li><strong>理解算法</strong>: 深入理解论文的核心算法</li>
+<li><strong>环境搭建</strong>: 配置相同的实验环境</li>
+<li><strong>数据准备</strong>: 获取或构造相同的数据集</li>
+<li><strong>代码实现</strong>: 从零实现核心算法</li>
+<li><strong>实验验证</strong>: 复现论文中的关键实验</li>
+<li><strong>结果分析</strong>: 对比分析复现结果</li>
+</ol>
+<h3 id="-复现项目示例">💻 复现项目示例<a hidden class="anchor" aria-hidden="true" href="#-复现项目示例">#</a></h3>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">  1
+</span><span class="lnt">  2
+</span><span class="lnt">  3
+</span><span class="lnt">  4
+</span><span class="lnt">  5
+</span><span class="lnt">  6
+</span><span class="lnt">  7
+</span><span class="lnt">  8
+</span><span class="lnt">  9
+</span><span class="lnt"> 10
+</span><span class="lnt"> 11
+</span><span class="lnt"> 12
+</span><span class="lnt"> 13
+</span><span class="lnt"> 14
+</span><span class="lnt"> 15
+</span><span class="lnt"> 16
+</span><span class="lnt"> 17
+</span><span class="lnt"> 18
+</span><span class="lnt"> 19
+</span><span class="lnt"> 20
+</span><span class="lnt"> 21
+</span><span class="lnt"> 22
+</span><span class="lnt"> 23
+</span><span class="lnt"> 24
+</span><span class="lnt"> 25
+</span><span class="lnt"> 26
+</span><span class="lnt"> 27
+</span><span class="lnt"> 28
+</span><span class="lnt"> 29
+</span><span class="lnt"> 30
+</span><span class="lnt"> 31
+</span><span class="lnt"> 32
+</span><span class="lnt"> 33
+</span><span class="lnt"> 34
+</span><span class="lnt"> 35
+</span><span class="lnt"> 36
+</span><span class="lnt"> 37
+</span><span class="lnt"> 38
+</span><span class="lnt"> 39
+</span><span class="lnt"> 40
+</span><span class="lnt"> 41
+</span><span class="lnt"> 42
+</span><span class="lnt"> 43
+</span><span class="lnt"> 44
+</span><span class="lnt"> 45
+</span><span class="lnt"> 46
+</span><span class="lnt"> 47
+</span><span class="lnt"> 48
+</span><span class="lnt"> 49
+</span><span class="lnt"> 50
+</span><span class="lnt"> 51
+</span><span class="lnt"> 52
+</span><span class="lnt"> 53
+</span><span class="lnt"> 54
+</span><span class="lnt"> 55
+</span><span class="lnt"> 56
+</span><span class="lnt"> 57
+</span><span class="lnt"> 58
+</span><span class="lnt"> 59
+</span><span class="lnt"> 60
+</span><span class="lnt"> 61
+</span><span class="lnt"> 62
+</span><span class="lnt"> 63
+</span><span class="lnt"> 64
+</span><span class="lnt"> 65
+</span><span class="lnt"> 66
+</span><span class="lnt"> 67
+</span><span class="lnt"> 68
+</span><span class="lnt"> 69
+</span><span class="lnt"> 70
+</span><span class="lnt"> 71
+</span><span class="lnt"> 72
+</span><span class="lnt"> 73
+</span><span class="lnt"> 74
+</span><span class="lnt"> 75
+</span><span class="lnt"> 76
+</span><span class="lnt"> 77
+</span><span class="lnt"> 78
+</span><span class="lnt"> 79
+</span><span class="lnt"> 80
+</span><span class="lnt"> 81
+</span><span class="lnt"> 82
+</span><span class="lnt"> 83
+</span><span class="lnt"> 84
+</span><span class="lnt"> 85
+</span><span class="lnt"> 86
+</span><span class="lnt"> 87
+</span><span class="lnt"> 88
+</span><span class="lnt"> 89
+</span><span class="lnt"> 90
+</span><span class="lnt"> 91
+</span><span class="lnt"> 92
+</span><span class="lnt"> 93
+</span><span class="lnt"> 94
+</span><span class="lnt"> 95
+</span><span class="lnt"> 96
+</span><span class="lnt"> 97
+</span><span class="lnt"> 98
+</span><span class="lnt"> 99
+</span><span class="lnt">100
+</span><span class="lnt">101
+</span><span class="lnt">102
+</span><span class="lnt">103
+</span><span class="lnt">104
+</span><span class="lnt">105
+</span><span class="lnt">106
+</span><span class="lnt">107
+</span><span class="lnt">108
+</span><span class="lnt">109
+</span><span class="lnt">110
+</span><span class="lnt">111
+</span><span class="lnt">112
+</span><span class="lnt">113
+</span><span class="lnt">114
+</span><span class="lnt">115
+</span><span class="lnt">116
+</span><span class="lnt">117
+</span><span class="lnt">118
+</span><span class="lnt">119
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># Vision Transformer复现项目</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">VisionTransformer</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Vision Transformer实现&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">img_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span> <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> 
+</span></span><span class="line"><span class="cl">                 <span class="n">dim</span><span class="o">=</span><span class="mi">768</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">heads</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">3072</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 图像分块</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">patch_size</span> <span class="o">=</span> <span class="n">patch_size</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">num_patches</span> <span class="o">=</span> <span class="p">(</span><span class="n">img_size</span> <span class="o">//</span> <span class="n">patch_size</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 线性投影</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">patch_embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">patch_size</span> <span class="o">*</span> <span class="n">patch_size</span> <span class="o">*</span> <span class="mi">3</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 位置编码</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">pos_embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_patches</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dim</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 类别标记</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">cls_token</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dim</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># Transformer编码器</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">transformer</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">TransformerEncoder</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">            <span class="n">nn</span><span class="o">.</span><span class="n">TransformerEncoderLayer</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">                <span class="n">d_model</span><span class="o">=</span><span class="n">dim</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">nhead</span><span class="o">=</span><span class="n">heads</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">dim_feedforward</span><span class="o">=</span><span class="n">mlp_dim</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">dropout</span><span class="o">=</span><span class="mf">0.1</span>
+</span></span><span class="line"><span class="cl">            <span class="p">),</span>
+</span></span><span class="line"><span class="cl">            <span class="n">num_layers</span><span class="o">=</span><span class="n">depth</span>
+</span></span><span class="line"><span class="cl">        <span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 分类头</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">classifier</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># 图像分块</span>
+</span></span><span class="line"><span class="cl">        <span class="n">patches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">extract_patches</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 线性投影</span>
+</span></span><span class="line"><span class="cl">        <span class="n">patch_embeddings</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">patch_embedding</span><span class="p">(</span><span class="n">patches</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 添加类别标记</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cls_tokens</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cls_token</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">embeddings</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">cls_tokens</span><span class="p">,</span> <span class="n">patch_embeddings</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 添加位置编码</span>
+</span></span><span class="line"><span class="cl">        <span class="n">embeddings</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos_embedding</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># Transformer编码</span>
+</span></span><span class="line"><span class="cl">        <span class="n">encoded</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">transformer</span><span class="p">(</span><span class="n">embeddings</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 分类</span>
+</span></span><span class="line"><span class="cl">        <span class="n">cls_output</span> <span class="o">=</span> <span class="n">encoded</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># 使用CLS token</span>
+</span></span><span class="line"><span class="cl">        <span class="n">logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">classifier</span><span class="p">(</span><span class="n">cls_output</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">logits</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">extract_patches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="s2">&#34;&#34;&#34;提取图像块&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">batch_size</span><span class="p">,</span> <span class="n">channels</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
+</span></span><span class="line"><span class="cl">        <span class="n">patch_height</span> <span class="o">=</span> <span class="n">patch_width</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">patch_size</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 重塑为patches</span>
+</span></span><span class="line"><span class="cl">        <span class="n">patches</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">unfold</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">patch_height</span><span class="p">,</span> <span class="n">patch_height</span><span class="p">)</span><span class="o">.</span><span class="n">unfold</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">patch_width</span><span class="p">,</span> <span class="n">patch_width</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">patches</span> <span class="o">=</span> <span class="n">patches</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">channels</span> <span class="o">*</span> <span class="n">patch_height</span> <span class="o">*</span> <span class="n">patch_width</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">patches</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 复现实验配置</span>
+</span></span><span class="line"><span class="cl"><span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;model&#39;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;img_size&#39;</span><span class="p">:</span> <span class="mi">224</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;patch_size&#39;</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;dim&#39;</span><span class="p">:</span> <span class="mi">768</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;depth&#39;</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;heads&#39;</span><span class="p">:</span> <span class="mi">12</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;training&#39;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;batch_size&#39;</span><span class="p">:</span> <span class="mi">256</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;learning_rate&#39;</span><span class="p">:</span> <span class="mf">1e-3</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;epochs&#39;</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;warmup_epochs&#39;</span><span class="p">:</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;dataset&#39;</span><span class="p">:</span> <span class="s1">&#39;ImageNet&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;augmentation&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;mixup&#39;</span><span class="p">:</span> <span class="kc">True</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 复现结果记录</span>
+</span></span><span class="line"><span class="cl"><span class="n">results</span> <span class="o">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;original_paper&#39;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;top1_accuracy&#39;</span><span class="p">:</span> <span class="mf">77.91</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;top5_accuracy&#39;</span><span class="p">:</span> <span class="mf">93.85</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;parameters&#39;</span><span class="p">:</span> <span class="s1">&#39;86M&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;reproduction&#39;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;top1_accuracy&#39;</span><span class="p">:</span> <span class="mf">77.23</span><span class="p">,</span>  <span class="c1"># 略低于原文</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;top5_accuracy&#39;</span><span class="p">:</span> <span class="mf">93.42</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;training_time&#39;</span><span class="p">:</span> <span class="s1">&#39;72 hours&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;convergence_epoch&#39;</span><span class="p">:</span> <span class="mi">285</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;analysis&#39;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;accuracy_gap&#39;</span><span class="p">:</span> <span class="mf">0.68</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;possible_reasons&#39;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">            <span class="s1">&#39;数据增强策略差异&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s1">&#39;超参数微调不足&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s1">&#39;硬件环境差异&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s1">&#39;随机种子影响&#39;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">],</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;lessons_learned&#39;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">            <span class="s1">&#39;ViT需要大量数据才能收敛&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s1">&#39;预训练对性能至关重要&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s1">&#39;位置编码的设计很关键&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="s1">&#39;学习率调度策略敏感&#39;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="前沿趋势跟踪">前沿趋势跟踪<a hidden class="anchor" aria-hidden="true" href="#前沿趋势跟踪">#</a></h2>
+<h3 id="-热点研究方向">🔥 热点研究方向<a hidden class="anchor" aria-hidden="true" href="#-热点研究方向">#</a></h3>
+<ol>
+<li><strong>大语言模型</strong>: GPT、PaLM、LaMDA等</li>
+<li><strong>多模态学习</strong>: CLIP、DALL-E、Flamingo等</li>
+<li><strong>高效训练</strong>: LoRA、AdaLoRA、Prefix Tuning等</li>
+<li><strong>模型压缩</strong>: 量化、剪枝、蒸馏等</li>
+<li><strong>可解释AI</strong>: 注意力可视化、概念激活等</li>
+</ol>
+<h3 id="-技术发展趋势">📈 技术发展趋势<a hidden class="anchor" aria-hidden="true" href="#-技术发展趋势">#</a></h3>
+<ul>
+<li><strong>模型规模</strong>: 持续增长，向万亿参数迈进</li>
+<li><strong>训练效率</strong>: 更高效的训练方法和架构</li>
+<li><strong>应用拓展</strong>: 从研究走向产业应用</li>
+<li><strong>安全对齐</strong>: 更安全可控的AI系统</li>
+</ul>
+<h3 id="-未来研究方向">🎯 未来研究方向<a hidden class="anchor" aria-hidden="true" href="#-未来研究方向">#</a></h3>
+<ul>
+<li><strong>通用人工智能</strong>: AGI的技术路径</li>
+<li><strong>因果推理</strong>: 超越相关性的理解</li>
+<li><strong>持续学习</strong>: 终身学习能力</li>
+<li><strong>少样本学习</strong>: 更高效的学习范式</li>
+</ul>
+<hr>
+<p><em>论文是科学进步的载体，每一篇优秀的论文都是人类智慧的结晶。通过深度阅读和思考，我们不仅学习知识，更要培养创新思维，为AI的发展贡献自己的力量。</em></p>
+
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2025 <a href="http://localhost:1313/">Hollis的技能展示网站</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

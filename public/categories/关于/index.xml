@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>关于 on My New Hugo Site</title>
+    <title>关于 on Hollis的技能展示网站</title>
     <link>http://localhost:1313/categories/%E5%85%B3%E4%BA%8E/</link>
-    <description>Recent content in 关于 on My New Hugo Site</description>
-    <generator>Hugo</generator>
-    <language>en-us</language>
+    <description>Recent content in 关于 on Hollis的技能展示网站</description>
+    <generator>Hugo -- 0.150.0</generator>
+    <language>zh-cn</language>
     <lastBuildDate>Mon, 15 Jan 2024 10:00:00 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/categories/%E5%85%B3%E4%BA%8E/index.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -13,7 +13,7 @@
       <link>http://localhost:1313/about/</link>
       <pubDate>Mon, 15 Jan 2024 10:00:00 +0800</pubDate>
       <guid>http://localhost:1313/about/</guid>
-      <description>&lt;h2 id=&#34;-你好我是-hollis&#34;&gt;👋 你好，我是 Hollis&lt;/h2&gt;&#xA;&lt;p&gt;欢迎来到我的个人技能展示网站！我是一名充满热情的技术开发者，专注于人工智能、机器学习和软件开发领域。&lt;/p&gt;&#xA;&lt;h2 id=&#34;-技术专长&#34;&gt;🎯 技术专长&lt;/h2&gt;&#xA;&lt;h3 id=&#34;编程语言&#34;&gt;编程语言&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Python&lt;/strong&gt;: 数据科学、机器学习、Web开发&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;JavaScript/TypeScript&lt;/strong&gt;: 前端开发、Node.js后端开发&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Java&lt;/strong&gt;: 企业级应用开发&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;C++&lt;/strong&gt;: 算法优化、系统编程&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Go&lt;/strong&gt;: 微服务架构、云原生开发&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;技术栈&#34;&gt;技术栈&lt;/h3&gt;&#xA;&lt;h4 id=&#34;前端开发&#34;&gt;前端开发&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;框架&lt;/strong&gt;: React, Vue.js, Angular&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;样式&lt;/strong&gt;: CSS3, Sass, Tailwind CSS&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;工具&lt;/strong&gt;: Webpack, Vite, ESLint&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h4 id=&#34;后端开发&#34;&gt;后端开发&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;框架&lt;/strong&gt;: Django, Flask, Express.js, Spring Boot&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;数据库&lt;/strong&gt;: MySQL, PostgreSQL, MongoDB, Redis&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;云服务&lt;/strong&gt;: AWS, Azure, Google Cloud&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h4 id=&#34;人工智能机器学习&#34;&gt;人工智能/机器学习&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;深度学习&lt;/strong&gt;: TensorFlow, PyTorch, Keras&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;计算机视觉&lt;/strong&gt;: OpenCV, YOLO, ResNet&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;自然语言处理&lt;/strong&gt;: BERT, GPT, Transformer&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;数据科学&lt;/strong&gt;: Pandas, NumPy, Scikit-learn&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;-项目经验&#34;&gt;🚀 项目经验&lt;/h2&gt;&#xA;&lt;h3 id=&#34;智能图像识别系统&#34;&gt;智能图像识别系统&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;基于深度学习的目标检测和图像分类&lt;/li&gt;&#xA;&lt;li&gt;使用PyTorch和YOLO算法&lt;/li&gt;&#xA;&lt;li&gt;实现了95%以上的识别准确率&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;自然语言处理平台&#34;&gt;自然语言处理平台&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;构建了多语言文本分析和情感分析系统&lt;/li&gt;&#xA;&lt;li&gt;集成了BERT和GPT模型&lt;/li&gt;&#xA;&lt;li&gt;支持实时文本处理和批量分析&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;全栈web应用&#34;&gt;全栈Web应用&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;使用React + Node.js构建的现代化Web应用&lt;/li&gt;&#xA;&lt;li&gt;实现了用户认证、数据可视化、实时通信&lt;/li&gt;&#xA;&lt;li&gt;部署在云平台，支持高并发访问&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;-学习历程&#34;&gt;📚 学习历程&lt;/h2&gt;&#xA;&lt;h3 id=&#34;持续学习理念&#34;&gt;持续学习理念&lt;/h3&gt;&#xA;&lt;p&gt;我坚信技术是不断发展的，保持学习的热情是成为优秀开发者的关键。我的学习方法包括：&lt;/p&gt;</description>
+      <description>了解更多关于我的技术背景、学习经历和职业发展</description>
     </item>
   </channel>
 </rss>

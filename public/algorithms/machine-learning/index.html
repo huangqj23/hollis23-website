@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>机器学习算法 | Hollis的技能展示网站</title>
+<meta name="keywords" content="">
+<meta name="description" content="机器学习领域核心算法原理详解">
+<meta name="author" content="Hollis">
+<link rel="canonical" href="http://localhost:1313/algorithms/machine-learning/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.b8c5fe199b6ed7d82f8d796745cb75f1db5c0e80089bf3c900c156f7941e8838.css" integrity="sha256-uMX&#43;GZtu19gvjXlnRct18dtcDoAIm/PJAMFW95QeiDg=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/algorithms/machine-learning/index.xml">
+<link rel="alternate" hreflang="zh-cn" href="http://localhost:1313/algorithms/machine-learning/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript><meta property="og:url" content="http://localhost:1313/algorithms/machine-learning/">
+  <meta property="og:site_name" content="Hollis的技能展示网站">
+  <meta property="og:title" content="机器学习算法">
+  <meta property="og:description" content="机器学习领域核心算法原理详解">
+  <meta property="og:locale" content="zh-cn">
+  <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="机器学习算法">
+<meta name="twitter:description" content="机器学习领域核心算法原理详解">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "算法原理",
+      "item": "http://localhost:1313/algorithms/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "机器学习算法",
+      "item": "http://localhost:1313/algorithms/machine-learning/"
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="list" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="Hollis的技能展示网站 (Alt + H)">Hollis的技能展示网站</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/" title="首页">
+                    <span>首页</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/skills/" title="技能展示">
+                    <span>技能展示</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/algorithms/" title="算法原理">
+                    <span>算法原理</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/projects/" title="项目实验">
+                    <span>项目实验</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/notes/" title="个人笔记">
+                    <span>个人笔记</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="关于我">
+                    <span>关于我</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="搜索 (Alt &#43; /)" accesskey=/>
+                    <span>搜索</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header"><div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/algorithms/">算法原理</a></div>
+  <h1>
+    机器学习算法
+    <a href="/algorithms/machine-learning/index.xml" title="RSS" aria-label="RSS">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" height="23">
+        <path d="M4 11a9 9 0 0 1 9 9" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </svg>
+    </a>
+  </h1>
+  <div class="post-description">
+    机器学习领域核心算法原理详解
+  </div>
+</header>
+<div class="post-content"><h1 id="机器学习算法原理">机器学习算法原理<a hidden class="anchor" aria-hidden="true" href="#机器学习算法原理">#</a></h1>
+<p>机器学习是人工智能的核心基础，通过算法让计算机从数据中学习模式和规律。这里深入探讨机器学习领域的经典算法原理和现代发展。</p>
+<h2 id="核心算法分类">核心算法分类<a hidden class="anchor" aria-hidden="true" href="#核心算法分类">#</a></h2>
+<h3 id="-监督学习">📊 监督学习<a hidden class="anchor" aria-hidden="true" href="#-监督学习">#</a></h3>
+<ul>
+<li><strong>线性模型</strong>: 线性回归、逻辑回归、岭回归</li>
+<li><strong>树模型</strong>: 决策树、随机森林、梯度提升</li>
+<li><strong>支持向量机</strong>: SVM的核技巧与优化</li>
+<li><strong>神经网络</strong>: 多层感知机与反向传播</li>
+</ul>
+<h3 id="-无监督学习">🔍 无监督学习<a hidden class="anchor" aria-hidden="true" href="#-无监督学习">#</a></h3>
+<ul>
+<li><strong>聚类算法</strong>: K-means、层次聚类、DBSCAN</li>
+<li><strong>降维技术</strong>: PCA、t-SNE、UMAP</li>
+<li><strong>密度估计</strong>: 高斯混合模型、核密度估计</li>
+<li><strong>关联规则</strong>: Apriori算法、FP-Growth</li>
+</ul>
+<h3 id="-强化学习">🎮 强化学习<a hidden class="anchor" aria-hidden="true" href="#-强化学习">#</a></h3>
+<ul>
+<li><strong>价值函数</strong>: Q-Learning、SARSA算法</li>
+<li><strong>策略梯度</strong>: REINFORCE、Actor-Critic</li>
+<li><strong>深度强化学习</strong>: DQN、PPO、SAC</li>
+<li><strong>多智能体</strong>: 多智能体强化学习</li>
+</ul>
+<h3 id="-半监督学习">🎯 半监督学习<a hidden class="anchor" aria-hidden="true" href="#-半监督学习">#</a></h3>
+<ul>
+<li><strong>自训练</strong>: Self-training方法</li>
+<li><strong>协同训练</strong>: Co-training算法</li>
+<li><strong>图半监督</strong>: 标签传播算法</li>
+<li><strong>生成模型</strong>: 半监督VAE、GAN</li>
+</ul>
+<h2 id="经典算法详解">经典算法详解<a hidden class="anchor" aria-hidden="true" href="#经典算法详解">#</a></h2>
+<h3 id="线性回归">线性回归<a hidden class="anchor" aria-hidden="true" href="#线性回归">#</a></h3>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># 最小二乘法的数学原理</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 目标函数: min ||Xw - y||²</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 解析解: w = (X^T X)^(-1) X^T y</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">LinearRegression</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># 添加偏置项</span>
+</span></span><span class="line"><span class="cl">        <span class="n">X_with_bias</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">X</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># 正规方程求解</span>
+</span></span><span class="line"><span class="cl">        <span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">X_with_bias</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">X_with_bias</span><span class="p">)</span> <span class="o">@</span> <span class="n">X_with_bias</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">y</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="n">theta</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">=</span> <span class="n">theta</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">X</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bias</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="逻辑回归">逻辑回归<a hidden class="anchor" aria-hidden="true" href="#逻辑回归">#</a></h3>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># Sigmoid函数与最大似然估计</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># P(y=1|x) = σ(w^T x + b) = 1/(1 + exp(-(w^T x + b)))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">LogisticRegression</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">lr</span> <span class="o">=</span> <span class="n">learning_rate</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">max_iter</span> <span class="o">=</span> <span class="n">max_iter</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">sigmoid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="o">-</span><span class="mi">250</span><span class="p">,</span> <span class="mi">250</span><span class="p">)))</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">n_samples</span><span class="p">,</span> <span class="n">n_features</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_features</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">max_iter</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="c1"># 前向传播</span>
+</span></span><span class="line"><span class="cl">            <span class="n">z</span> <span class="o">=</span> <span class="n">X</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bias</span>
+</span></span><span class="line"><span class="cl">            <span class="n">predictions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            
+</span></span><span class="line"><span class="cl">            <span class="c1"># 计算梯度</span>
+</span></span><span class="line"><span class="cl">            <span class="n">dw</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">n_samples</span><span class="p">)</span> <span class="o">*</span> <span class="n">X</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">(</span><span class="n">predictions</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">db</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">n_samples</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">predictions</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            
+</span></span><span class="line"><span class="cl">            <span class="c1"># 更新参数</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">-=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lr</span> <span class="o">*</span> <span class="n">dw</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">-=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lr</span> <span class="o">*</span> <span class="n">db</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="决策树">决策树<a hidden class="anchor" aria-hidden="true" href="#决策树">#</a></h3>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># 信息增益与基尼不纯度</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 信息增益: IG(S,A) = H(S) - Σ(|Sv|/|S|) * H(Sv)</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 基尼不纯度: Gini(S) = 1 - Σ(pi²)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">DecisionTreeNode</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">feature_idx</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">left</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">is_leaf</span> <span class="o">=</span> <span class="kc">False</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">DecisionTree</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_depth</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">min_samples_split</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">max_depth</span> <span class="o">=</span> <span class="n">max_depth</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">min_samples_split</span> <span class="o">=</span> <span class="n">min_samples_split</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">gini_impurity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">proportions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">proportions</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">information_gain</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X_column</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">threshold</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">parent_gini</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gini_impurity</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">left_mask</span> <span class="o">=</span> <span class="n">X_column</span> <span class="o">&lt;=</span> <span class="n">threshold</span>
+</span></span><span class="line"><span class="cl">        <span class="n">right_mask</span> <span class="o">=</span> <span class="o">~</span><span class="n">left_mask</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">left_mask</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">right_mask</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">left_gini</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gini_impurity</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">left_mask</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">        <span class="n">right_gini</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gini_impurity</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">right_mask</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">weighted_gini</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">left_mask</span><span class="p">)</span><span class="o">/</span><span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">left_gini</span> <span class="o">+</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">right_mask</span><span class="p">)</span><span class="o">/</span><span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">right_gini</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">parent_gini</span> <span class="o">-</span> <span class="n">weighted_gini</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="k-means聚类">K-Means聚类<a hidden class="anchor" aria-hidden="true" href="#k-means聚类">#</a></h3>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># K-Means算法的核心思想</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 目标函数: min Σ Σ ||xi - μk||²</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">KMeans</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">max_iters</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">=</span> <span class="n">k</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">max_iters</span> <span class="o">=</span> <span class="n">max_iters</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">tol</span> <span class="o">=</span> <span class="n">tol</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">centroids</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">labels</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">n_samples</span><span class="p">,</span> <span class="n">n_features</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 随机初始化聚类中心</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">centroids</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">max_iters</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="c1"># 分配样本到最近的聚类中心</span>
+</span></span><span class="line"><span class="cl">            <span class="n">distances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">X</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">centroids</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">])</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">self</span><span class="o">.</span><span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">distances</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            
+</span></span><span class="line"><span class="cl">            <span class="c1"># 更新聚类中心</span>
+</span></span><span class="line"><span class="cl">            <span class="n">new_centroids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">X</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">labels</span> <span class="o">==</span> <span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">)])</span>
+</span></span><span class="line"><span class="cl">            
+</span></span><span class="line"><span class="cl">            <span class="c1"># 检查收敛</span>
+</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">centroids</span> <span class="o">-</span> <span class="n">new_centroids</span><span class="p">)</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">tol</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">                <span class="k">break</span>
+</span></span><span class="line"><span class="cl">                
+</span></span><span class="line"><span class="cl">            <span class="bp">self</span><span class="o">.</span><span class="n">centroids</span> <span class="o">=</span> <span class="n">new_centroids</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">distances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">X</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">centroids</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">])</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">distances</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="优化算法">优化算法<a hidden class="anchor" aria-hidden="true" href="#优化算法">#</a></h2>
+<h3 id="梯度下降">梯度下降<a hidden class="anchor" aria-hidden="true" href="#梯度下降">#</a></h3>
+<ul>
+<li><strong>批量梯度下降</strong>: 使用全部数据计算梯度</li>
+<li><strong>随机梯度下降</strong>: 单样本梯度更新</li>
+<li><strong>小批量梯度下降</strong>: 平衡效率与稳定性</li>
+<li><strong>动量方法</strong>: 加速收敛的优化技巧</li>
+</ul>
+<h3 id="自适应学习率">自适应学习率<a hidden class="anchor" aria-hidden="true" href="#自适应学习率">#</a></h3>
+<ul>
+<li><strong>AdaGrad</strong>: 自适应梯度算法</li>
+<li><strong>RMSprop</strong>: 指数移动平均的改进</li>
+<li><strong>Adam</strong>: 结合动量和自适应学习率</li>
+<li><strong>学习率调度</strong>: 动态调整学习率策略</li>
+</ul>
+<h2 id="模型评估">模型评估<a hidden class="anchor" aria-hidden="true" href="#模型评估">#</a></h2>
+<h3 id="分类评估">分类评估<a hidden class="anchor" aria-hidden="true" href="#分类评估">#</a></h3>
+<ul>
+<li><strong>准确率</strong>: 正确分类的比例</li>
+<li><strong>精确率</strong>: 预测为正的样本中实际为正的比例</li>
+<li><strong>召回率</strong>: 实际为正的样本中被正确预测的比例</li>
+<li><strong>F1分数</strong>: 精确率和召回率的调和平均</li>
+<li><strong>AUC-ROC</strong>: 受试者工作特征曲线下面积</li>
+</ul>
+<h3 id="回归评估">回归评估<a hidden class="anchor" aria-hidden="true" href="#回归评估">#</a></h3>
+<ul>
+<li><strong>均方误差(MSE)</strong>: 预测值与真实值差的平方均值</li>
+<li><strong>平均绝对误差(MAE)</strong>: 预测值与真实值差的绝对值均值</li>
+<li><strong>决定系数(R²)</strong>: 模型解释方差的比例</li>
+<li><strong>均方根误差(RMSE)</strong>: MSE的平方根</li>
+</ul>
+<h3 id="聚类评估">聚类评估<a hidden class="anchor" aria-hidden="true" href="#聚类评估">#</a></h3>
+<ul>
+<li><strong>轮廓系数</strong>: 聚类质量的内在评估</li>
+<li><strong>调整兰德指数</strong>: 聚类结果与真实标签的一致性</li>
+<li><strong>互信息</strong>: 聚类与真实分布的相关性</li>
+<li><strong>Calinski-Harabasz指数</strong>: 类间与类内方差比</li>
+</ul>
+<h2 id="模型选择">模型选择<a hidden class="anchor" aria-hidden="true" href="#模型选择">#</a></h2>
+<h3 id="交叉验证">交叉验证<a hidden class="anchor" aria-hidden="true" href="#交叉验证">#</a></h3>
+<ul>
+<li><strong>K折交叉验证</strong>: 数据分割与模型评估</li>
+<li><strong>留一交叉验证</strong>: 极端的交叉验证方法</li>
+<li><strong>分层交叉验证</strong>: 保持类别分布的验证</li>
+<li><strong>时间序列交叉验证</strong>: 时序数据的特殊处理</li>
+</ul>
+<h3 id="超参数优化">超参数优化<a hidden class="anchor" aria-hidden="true" href="#超参数优化">#</a></h3>
+<ul>
+<li><strong>网格搜索</strong>: 穷举搜索最优参数</li>
+<li><strong>随机搜索</strong>: 随机采样参数空间</li>
+<li><strong>贝叶斯优化</strong>: 基于概率模型的优化</li>
+<li><strong>遗传算法</strong>: 进化计算的参数搜索</li>
+</ul>
+<h3 id="正则化技术">正则化技术<a hidden class="anchor" aria-hidden="true" href="#正则化技术">#</a></h3>
+<ul>
+<li><strong>L1正则化</strong>: Lasso回归的稀疏性</li>
+<li><strong>L2正则化</strong>: Ridge回归的平滑性</li>
+<li><strong>弹性网络</strong>: L1和L2的结合</li>
+<li><strong>Dropout</strong>: 神经网络的随机失活</li>
+</ul>
+<h2 id="集成学习">集成学习<a hidden class="anchor" aria-hidden="true" href="#集成学习">#</a></h2>
+<h3 id="bagging方法">Bagging方法<a hidden class="anchor" aria-hidden="true" href="#bagging方法">#</a></h3>
+<ul>
+<li><strong>随机森林</strong>: 决策树的集成</li>
+<li><strong>Extra Trees</strong>: 极端随机树</li>
+<li><strong>Bootstrap采样</strong>: 有放回抽样的作用</li>
+<li><strong>特征随机性</strong>: 增加模型多样性</li>
+</ul>
+<h3 id="boosting方法">Boosting方法<a hidden class="anchor" aria-hidden="true" href="#boosting方法">#</a></h3>
+<ul>
+<li><strong>AdaBoost</strong>: 自适应提升算法</li>
+<li><strong>梯度提升</strong>: 基于梯度的提升</li>
+<li><strong>XGBoost</strong>: 极端梯度提升</li>
+<li><strong>LightGBM</strong>: 轻量级梯度提升</li>
+</ul>
+<h3 id="stacking方法">Stacking方法<a hidden class="anchor" aria-hidden="true" href="#stacking方法">#</a></h3>
+<ul>
+<li><strong>元学习器</strong>: 学习如何组合基学习器</li>
+<li><strong>交叉验证预测</strong>: 避免过拟合的技巧</li>
+<li><strong>多层堆叠</strong>: 深度集成学习</li>
+<li><strong>混合专家</strong>: 不同专家的动态组合</li>
+</ul>
+<h2 id="特征工程">特征工程<a hidden class="anchor" aria-hidden="true" href="#特征工程">#</a></h2>
+<h3 id="特征选择">特征选择<a hidden class="anchor" aria-hidden="true" href="#特征选择">#</a></h3>
+<ul>
+<li><strong>过滤法</strong>: 基于统计指标的选择</li>
+<li><strong>包装法</strong>: 基于模型性能的选择</li>
+<li><strong>嵌入法</strong>: 模型内置的特征选择</li>
+<li><strong>递归特征消除</strong>: 逐步删除特征</li>
+</ul>
+<h3 id="特征变换">特征变换<a hidden class="anchor" aria-hidden="true" href="#特征变换">#</a></h3>
+<ul>
+<li><strong>标准化</strong>: 零均值单位方差</li>
+<li><strong>归一化</strong>: 缩放到指定范围</li>
+<li><strong>对数变换</strong>: 处理偏态分布</li>
+<li><strong>Box-Cox变换</strong>: 幂变换族</li>
+</ul>
+<h3 id="特征构造">特征构造<a hidden class="anchor" aria-hidden="true" href="#特征构造">#</a></h3>
+<ul>
+<li><strong>多项式特征</strong>: 特征的高次项</li>
+<li><strong>交互特征</strong>: 特征间的乘积</li>
+<li><strong>分箱</strong>: 连续变量离散化</li>
+<li><strong>编码</strong>: 类别变量的数值化</li>
+</ul>
+<h2 id="前沿发展">前沿发展<a hidden class="anchor" aria-hidden="true" href="#前沿发展">#</a></h2>
+<h3 id="自动机器学习">自动机器学习<a hidden class="anchor" aria-hidden="true" href="#自动机器学习">#</a></h3>
+<ul>
+<li><strong>AutoML</strong>: 自动化机器学习流程</li>
+<li><strong>神经架构搜索</strong>: 自动设计网络结构</li>
+<li><strong>超参数优化</strong>: 自动调参技术</li>
+<li><strong>特征工程自动化</strong>: 自动特征生成</li>
+</ul>
+<h3 id="可解释机器学习">可解释机器学习<a hidden class="anchor" aria-hidden="true" href="#可解释机器学习">#</a></h3>
+<ul>
+<li><strong>LIME</strong>: 局部可解释模型</li>
+<li><strong>SHAP</strong>: 博弈论的特征重要性</li>
+<li><strong>注意力可视化</strong>: 模型关注点分析</li>
+<li><strong>反事实解释</strong>: 基于对比的解释</li>
+</ul>
+<h3 id="联邦学习">联邦学习<a hidden class="anchor" aria-hidden="true" href="#联邦学习">#</a></h3>
+<ul>
+<li><strong>横向联邦</strong>: 样本维度的联合学习</li>
+<li><strong>纵向联邦</strong>: 特征维度的联合学习</li>
+<li><strong>隐私保护</strong>: 差分隐私与安全聚合</li>
+<li><strong>通信优化</strong>: 减少通信开销的方法</li>
+</ul>
+<h3 id="持续学习">持续学习<a hidden class="anchor" aria-hidden="true" href="#持续学习">#</a></h3>
+<ul>
+<li><strong>灾难性遗忘</strong>: 新任务对旧知识的影响</li>
+<li><strong>弹性权重巩固</strong>: EWC算法</li>
+<li><strong>渐进神经网络</strong>: 动态扩展网络</li>
+<li><strong>记忆重放</strong>: 旧数据的有效利用</li>
+</ul>
+<hr>
+<p><em>机器学习是数据科学的核心，算法是智能的基石。理解这些经典算法的原理，有助于我们在面对新问题时选择合适的方法，并进行有效的改进和创新。</em></p>
+
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2025 <a href="http://localhost:1313/">Hollis的技能展示网站</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

@@ -1,4 +1,4 @@
-baseURL: 'https://hollis23.github.io'
+baseURL: 'https://huangqj23.github.io'
 languageCode: 'zh-cn'
 title: 'Hollis的技能展示网站'
 theme: 'PaperMod'
@@ -103,7 +103,8 @@ markup:
     style: github
 
 # 分页设置
-paginate: 8
+pagination:
+  pagerSize: 8
 
 # 多语言设置
 languages:
