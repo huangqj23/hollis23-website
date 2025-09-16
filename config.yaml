@@ -1,0 +1,146 @@
+baseURL: 'https://hollis23.github.io'
+languageCode: 'zh-cn'
+title: 'Hollis的技能展示网站'
+theme: 'PaperMod'
+
+params:
+  env: production
+  title: "Hollis的技能展示网站"
+  description: "展示我的技术技能、项目经验和学习笔记"
+  keywords: [技能展示, 编程, 算法, 项目, 学习笔记]
+  author: "Hollis"
+  
+  # 主页配置
+  homeInfoParams:
+    Title: "欢迎来到我的技能展示网站 👋"
+    Content: >
+      我是一名热爱技术的开发者，专注于多个技术领域的学习和实践。
+      这里展示了我的技能、项目经验和学习心得。
+  
+  # 社交链接
+  socialIcons:
+    - name: github
+      url: "https://github.com/hollis23"
+    - name: email
+      url: "mailto:your-email@example.com"
+  
+  # 搜索功能
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+  
+  # 显示设置
+  ShowReadingTime: true
+  ShowShareButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  UseHugoToc: true
+  disableSpecial1stPost: false
+  disableScrollToTop: false
+  comments: false
+  hidemeta: false
+  hideSummary: false
+  showtoc: false
+  tocopen: false
+
+# 菜单配置
+menu:
+  main:
+    - identifier: home
+      name: 首页
+      url: /
+      weight: 10
+    - identifier: skills
+      name: 技能展示
+      url: /skills/
+      weight: 20
+    - identifier: algorithms
+      name: 算法原理
+      url: /algorithms/
+      weight: 30
+    - identifier: projects
+      name: 项目实验
+      url: /projects/
+      weight: 40
+    - identifier: notes
+      name: 个人笔记
+      url: /notes/
+      weight: 50
+    - identifier: about
+      name: 关于我
+      url: /about/
+      weight: 55
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 60
+
+# 输出格式
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON # 用于搜索功能
+
+# Markdown配置
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: true
+    lineNos: true
+    style: github
+
+# 分页设置
+paginate: 8
+
+# 多语言设置
+languages:
+  zh-cn:
+    languageName: "中文"
+    weight: 1
+    taxonomies:
+      category: categories
+      tag: tags
+      series: series
+    menu:
+      main:
+        - identifier: home
+          name: 首页
+          url: /
+          weight: 10
+        - identifier: skills
+          name: 技能展示
+          url: /skills/
+          weight: 20
+        - identifier: algorithms
+          name: 算法原理
+          url: /algorithms/
+          weight: 30
+        - identifier: projects
+          name: 项目实验
+          url: /projects/
+          weight: 40
+        - identifier: notes
+          name: 个人笔记
+          url: /notes/
+          weight: 50
+        - identifier: about
+          name: 关于我
+          url: /about/
+          weight: 55
+        - identifier: search
+          name: 搜索
+          url: /search/
+          weight: 60

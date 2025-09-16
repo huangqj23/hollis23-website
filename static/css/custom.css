@@ -1,0 +1,79 @@
+/* 自定义样式文件 */
+
+/* 主题色彩定制 */
+:root {
+  --primary-color: #2563eb;
+  --secondary-color: #64748b;
+  --accent-color: #f59e0b;
+  --background-color: #ffffff;
+  --text-color: #1f2937;
+}
+
+/* 代码块样式优化 */
+.highlight {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+pre {
+  padding: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* 卡片样式 */
+.skill-card {
+  background: var(--background-color);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.skill-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: var(--primary-color);
+}
+
+/* 技能标签 */
+.skill-tag {
+  display: inline-block;
+  background: var(--primary-color);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  margin: 0.25rem;
+  transition: background-color 0.3s ease;
+}
+
+.skill-tag:hover {
+  background: var(--accent-color);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .skill-card {
+    padding: 1rem;
+  }
+  
+  pre {
+    font-size: 0.75rem;
+  }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #1f2937;
+    --text-color: #f9fafb;
+  }
+  
+  .skill-card {
+    background: #374151;
+    border-color: #4b5563;
+  }
+}
